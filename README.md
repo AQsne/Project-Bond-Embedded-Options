@@ -108,7 +108,6 @@ Pour égaler la **convertible** à 4 %, la classique devrait verser **7,74 %** a
 - **Titres fictifs.** Les prix et les coupons équivalents isolent l’effet de la clause dans le modèle. Le calcul suppose que l’émetteur honore ses paiements et ignore les écarts de crédit, la liquidité et les coûts de transaction.
 - **Une seule courbe de départ.** Les résultats dépendent de la courbe au 30 novembre 2026. Les volatilités sont des hypothèses de sensibilité. L’étude ne mesure pas la stabilité des résultats à d’autres dates de valorisation.
 - **Dynamique simplifiée.** Ho–Lee fait évoluer un seul facteur, le taux court. Pour la convertible, le cours de l’action évolue dans l’arbre CRR avec des taux déterministes et une action sans dividende. Les décisions sont limitées aux dates prévues dans les deux calendriers.
-- **Probabilités de modèle.** Les poids d’exercice et de conversion proviennent des arbres risque-neutres. Ils servent à la valorisation et ne prédisent pas combien d’obligations seront remboursées ou converties en pratique.
 
 ## Sources des taux · Deutsche Bundesbank
 

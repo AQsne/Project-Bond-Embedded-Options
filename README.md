@@ -32,6 +32,8 @@ La **callable** vaut moins parce que le droit de remboursement appartient à l�
 
 Ces pourcentages sont des **poids risque-neutres rapportés à l’ensemble des scénarios initiaux**. Ils ne constituent pas des prévisions de fréquence réelle. Dans le modèle de la convertible, l’action ne verse pas de dividende. Garder l’obligation à 3 ans permet de conserver le coupon à venir et le droit de convertir à 4 ans.
 
+Les notebooks contiennent le détail pour **les 36 scénarios callable et puttable** et **les 18 scénarios convertibles**, avec la part sans exercice. Le notebook CRR présente également la sensibilité du prix initial à chaque paramètre, les deux autres étant maintenus fixes.
+
 ## Modèles et notebooks
 
 - [**Callable et puttable — Ho–Lee**](notebooks/01_callable_puttable.ipynb) : un arbre de taux permet de décider du remboursement à chaque nœud. Les 36 scénarios font varier le strike, la volatilité du taux court et le calendrier.

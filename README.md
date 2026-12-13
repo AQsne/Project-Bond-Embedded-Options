@@ -15,24 +15,6 @@ Le projet compare une callable, une puttable et une convertible à une obligatio
 
 Cas centraux : strike 100 et volatilité de taux de 100 pb pour Ho–Lee ; une action par obligation et volatilité d’action de 20 % pour CRR.
 
-
-## Organisation et exécution
-
-- [`notebooks/01_callable_puttable.ipynb`](notebooks/01_callable_puttable.ipynb) — arbre de taux Ho–Lee, 36 scénarios.
-- [`notebooks/02_convertible.ipynb`](notebooks/02_convertible.ipynb) — arbre d’action CRR, 18 scénarios.
-- [`fonctions/`](fonctions/) — paramètres, courbe, valorisation et graphiques.
-- [`donnees/`](donnees/) — instantané de la courbe zéro-coupon pour reproduire les résultats.
-
-Depuis la racine du dépôt, avec Python 3.10 ou supérieur :
-
-```bash
-python -m pip install -r requirements.txt
-python -m notebook
-```
-
-Les deux notebooks s’exécutent indépendamment. Par défaut, ils lisent les cinq observations Bundesbank du **30 novembre 2026** incluses dans le dépôt. La source est la [courbe des titres fédéraux allemands de la Bundesbank](https://www.bundesbank.de/en/statistics/money-and-capital-markets/interest-rates-and-yields/daily-term-structure-on-listed-federal-securities-651570). Pour interroger l’API, règle `CHARGER_API = True` et indique une date de publication valide. Le CSV et l’API expriment les taux publiés en pourcentage annuel ; le code les convertit en taux continus avant l’interpolation.
-
-
 ## Paramètres choisis pour toutes les obligations du projet
 
 - **Nominal** : 100

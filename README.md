@@ -42,7 +42,12 @@ La classique vaut **104,21 €** à l’émission pour 100 € de nominal. La **
 
 #### Prix à l’émission
 
-Avec un **strike de 100 €**, une **volatilité du taux court de 100 pb** et deux dates autorisées, la **callable vaut 101,99 €** (décote de **2,22 €**) et la **puttable vaut 104,90 €** (prime de **0,69 €**). Avec exercice autorisé seulement à 3 ans, elles valent respectivement **102,03 €** et **104,84 €**.
+Strike de **100 €** et volatilité du taux court de **100 pb**. Les écarts entre parenthèses sont calculés par rapport à la classique, qui vaut **104,21 €**.
+
+| Calendrier d’exercice | Prix de la callable | Prix de la puttable |
+| --- | ---: | ---: |
+| 3 ans seulement | 102,03 € (−2,18 €) | 104,84 € (+0,62 €) |
+| 3 et 4 ans | 101,99 € (−2,22 €) | 104,90 € (+0,69 €) |
 
 La **décote de la callable** vient du fait que l’émetteur peut rembourser à 100 € lorsque les taux baissent et que les coupons restants rendent l’obligation plus chère à conserver pour lui. L’investisseur perd alors ces coupons futurs. La **prime de la puttable** correspond à la valeur de la protection du porteur. Si les taux montent et que la valeur du titre passe sous 100 €, il peut demander à être remboursé à ce prix.
 
@@ -62,6 +67,8 @@ Au strike de 100 € et à 100 pb de volatilité, l’exercice se concentre à 3
 | --- | ---: | ---: | ---: | ---: |
 | 3 ans seulement | 66,15 % | Exercice non autorisé | 33,85 % | Exercice non autorisé |
 | 3 et 4 ans | 59,87 % | 10,18 % | 27,99 % | 12,01 % |
+
+**Exercice non autorisé à 4 ans.** Dans le calendrier à une seule date, le droit de remboursement anticipé expire après la date d’exercice à 3 ans. Une obligation encore en circulation poursuit alors son échéancier jusqu’au remboursement prévu à 5 ans.
 
 #### Coupons équivalents de la classique
 
@@ -89,6 +96,8 @@ Avec une action par obligation et 20 % de volatilité, le modèle attribue **0 %
 | --- | ---: | ---: |
 | 3 ans seulement | 50,19 % | Conversion non autorisée |
 | 3 et 4 ans | 0 % | 51,18 % |
+
+**Conversion non autorisée à 4 ans.** Dans le calendrier à une seule date, le droit d’échanger l’obligation contre des actions expire après la date de conversion à 3 ans.
 
 #### Coupon équivalent de la classique
 

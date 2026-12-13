@@ -103,6 +103,4 @@ Pour égaler la **convertible** à 4 %, la classique devrait verser **7,74 %** a
 
 ## Sources des taux · Deutsche Bundesbank
 
-- **Courbe zéro-coupon.** Le code cible les séries quotidiennes de la courbe des titres fédéraux allemands estimée par la méthode de Svensson. Les échéances de 1 à 5 ans correspondent aux codes de maturité `R01XX` à `R05XX` dans le flux `BBSIS`. [Catalogue officiel des séries](https://www.bundesbank.de/en/statistics/money-and-capital-markets/interest-rates-and-yields/daily-term-structure-on-listed-federal-securities-651570)
-- **API SDMX.** La fonction `lire_taux_bundesbank` interroge le service REST au format SDMX-CSV, sur une date donnée. [Documentation officielle de l’API](https://statistiken.bundesbank.de/statistiken-en/help-991452?article=bundesbank-sdmx-web-service-api-991448) · [Code de téléchargement et de construction de la courbe](fonctions/courbe.py)
-- **Données utilisées pour les résultats présentés.** Les notebooks chargent le fichier versionné par défaut. [Instantané de référence du 30 novembre 2026](donnees/courbe_bundesbank_2026-11-30.csv)
+- **Courbe zéro-coupon.** Le code cible les séries quotidiennes de la courbe des titres fédéraux allemands. Les échéances de 1 à 5 ans correspondent aux codes de maturité `R01XX` à `R05XX` dans le flux `BBSIS`. [Catalogue officiel des séries](https://www.bundesbank.de/en/statistics/money-and-capital-markets/interest-rates-and-yields/daily-term-structure-on-listed-federal-securities-651570)

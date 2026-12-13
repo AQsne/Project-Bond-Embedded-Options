@@ -34,119 +34,65 @@ Le modèle de Cox–Ross–Rubinstein (CRR) représente les hausses et baisses p
 
 ## Résultats
 
-La classique vaut **104,21 €** à l’émission. Les prix et écarts ci-dessous sont exprimés pour **100 € de nominal**. Chaque sensibilité fait varier un paramètre à la fois.
+La classique vaut **104,21 €** à l’émission pour 100 € de nominal. La **prime** ou la **décote** est l’écart de prix avec cette référence. Les probabilités sont des poids **risque-neutres** utilisés pour la valorisation et rapportés à l’ensemble des trajectoires initiales. Le **coupon équivalent** est le taux annuel que la classique devrait verser pour égaler le prix du titre avec option, qui conserve son coupon de 4 %.
 
-- **Prime ou décote.** L’écart de prix avec la classique à 4 %. Une prime est un écart positif, une décote un écart négatif.
-- **Probabilité d’exercice ou de conversion.** La part pondérée des trajectoires initiales où la décision est prise. Les poids sont ceux utilisés pour valoriser les titres et sont dits **risque-neutres**. Les trajectoires sans exercice vont jusqu’à l’échéance.
-- **Coupon équivalent.** Le taux annuel que la **classique** devrait verser pour égaler le prix du titre avec option. Le titre avec option conserve son coupon de **4 %**.
+### 1. Callable et puttable
 
-### 1. Callable
+#### Prix à l’émission
 
-#### Prix et sensibilités
+Avec un **strike de 100 €**, une **volatilité du taux court de 100 pb** et deux dates autorisées, la **callable vaut 101,99 €** (décote de **2,22 €**) et la **puttable vaut 104,90 €** (prime de **0,69 €**). Avec exercice autorisé seulement à 3 ans, elles valent respectivement **102,03 €** et **104,84 €**.
 
-Au strike de **100 €** et à **100 pb** de volatilité du taux court, la callable vaut **102,03 €** avec une seule date à 3 ans et **101,99 €** avec deux dates, soit une décote de **2,22 €** dans le second cas.
+#### Sensibilité aux paramètres
 
-- **Strike.** À 100 pb et avec deux dates, passer de 95 à 105 € fait monter le prix de **97,85 € à 103,91 €**. La sortie anticipée devient plus coûteuse pour l’émetteur et la décote se réduit.
-- **Volatilité du taux court.** Au strike de 100 € avec deux dates, passer de 50 à 150 pb creuse la décote de **1,70 € à 2,82 €**. Une forte baisse des taux peut rendre particulièrement avantageux pour l’émetteur le remboursement d’une obligation qui verse 4 %.
-- **Calendrier.** Au strike de 100 € et à 100 pb, ajouter une date à 4 ans à celle de 3 ans réduit le prix de **0,04 €**. L’émetteur dispose d’une seconde occasion de rembourser si les conditions lui sont favorables.
+Comme dans le notebook, on fait varier un paramètre à la fois autour du cas à 100 €, 100 pb et deux dates.
 
-#### Probabilités d’exercice au strike de 100 €
+- **Strike.** Passer de 95 à 105 € fait monter la callable de **97,85 € à 103,91 €** et la puttable de **104,24 € à 108,31 €**. Le remboursement anticipé coûte plus cher à l’émetteur et rapporte davantage à l’investisseur qui le demande.
+- **Volatilité du taux court.** Passer de 50 à 150 pb creuse la décote de la callable de **1,70 € à 2,82 €** et augmente la prime de la puttable de **0,16 € à 1,30 €**. Des mouvements de taux plus marqués rendent le droit de remboursement plus précieux pour celui qui le détient.
+- **Calendrier d’exercice.** Ajouter une date à 4 ans à celle de 3 ans **réduit le prix de la callable de 0,04 €** et **augmente celui de la puttable de 0,06 €**. La date supplémentaire profite à celui qui décide du remboursement.
 
-| Calendrier autorisé | Volatilité | Exercice à 3 ans | Exercice à 4 ans | Aucun exercice |
+#### Probabilités d’exercice
+
+Au strike de 100 € et à 100 pb de volatilité.
+
+| Calendrier autorisé | Callable à 3 ans | Callable à 4 ans | Puttable à 3 ans | Puttable à 4 ans |
 | --- | ---: | ---: | ---: | ---: |
-| 3 ans seulement | 50 pb | 82,03 % | — | 17,97 % |
-| 3 ans seulement | 100 pb | 66,15 % | — | 33,85 % |
-| 3 ans seulement | 150 pb | 59,87 % | — | 40,13 % |
-| 3 et 4 ans | 50 pb | 82,03 % | 4,16 % | 13,80 % |
-| 3 et 4 ans | 100 pb | 59,87 % | 10,18 % | 29,95 % |
-| 3 et 4 ans | 150 pb | 53,32 % | 11,07 % | 35,61 % |
+| 3 ans seulement | 66,15 % | — | 33,85 % | — |
+| 3 et 4 ans | 59,87 % | 10,18 % | 27,99 % | 12,01 % |
 
-Avec deux dates, l’exercice se concentre à 3 ans. Quand la volatilité augmente, il devient moins fréquent dans ces scénarios alors que la décote s’accentue. Le coût de la clause dépend à la fois de la fréquence des remboursements et du gain qu’ils procurent à l’émetteur.
+Avec deux dates, le remboursement anticipé se produit surtout à 3 ans, particulièrement pour la callable. Le poids à 4 ans porte sur les titres encore en circulation à cette date, tout en étant exprimé en pourcentage des trajectoires de départ.
 
-#### Coupon annuel de la classique pour égaler la callable à 4 %
+#### Coupons équivalents de la classique
 
-| Calendrier autorisé | Volatilité | Strike 95 € | Strike 100 € | Strike 105 € |
-| --- | ---: | ---: | ---: | ---: |
-| 3 ans seulement | 50 pb | 2,66 % | 3,63 % | 4,00 % |
-| 3 ans seulement | 100 pb | 2,66 % | 3,52 % | 3,93 % |
-| 3 ans seulement | 150 pb | 2,62 % | 3,40 % | 3,83 % |
-| 3 et 4 ans | 50 pb | 2,65 % | 3,63 % | 4,00 % |
-| 3 et 4 ans | 100 pb | 2,61 % | 3,51 % | 3,93 % |
-| 3 et 4 ans | 150 pb | 2,55 % | 3,38 % | 3,83 % |
+Pour égaler la **callable** à 4 %, la classique devrait verser **3,52 %** avec exercice autorisé seulement à 3 ans, ou **3,51 %** avec deux dates. Pour égaler la **puttable** à 4 %, elle devrait verser respectivement **4,14 %** ou **4,15 %**. Avec deux dates, cela représente **49 pb de moins** que 4 % pour la callable et **15 pb de plus** pour la puttable.
 
-Au strike de 100 € et à 100 pb, la classique doit verser **3,52 %** pour égaler la callable avec une date et **3,51 %** avec deux dates. Le droit accordé à l’émetteur réduit la valeur du titre pour l’investisseur.
+### 2. Convertible
 
-### 2. Puttable
+#### Prix à l’émission
 
-#### Prix et sensibilités
+Avec **une action par obligation** et **20 % de volatilité de l’action**, la convertible vaut **125,12 €** si la conversion est autorisée à 3 et 4 ans, soit une **prime de 20,91 €**. Elle vaut **121,33 €** si la conversion est autorisée seulement à 3 ans.
 
-Au strike de **100 €** et à **100 pb** de volatilité du taux court, la puttable vaut **104,84 €** avec une seule date à 3 ans et **104,90 €** avec deux dates, soit une prime de **0,69 €** dans le second cas.
+#### Sensibilité aux paramètres
 
-- **Strike.** À 100 pb et avec deux dates, passer de 95 à 105 € fait monter le prix de **104,24 € à 108,31 €**. L’investisseur peut obtenir un remboursement plus élevé.
-- **Volatilité du taux court.** Au strike de 100 € avec deux dates, passer de 50 à 150 pb augmente la prime de **0,16 € à 1,30 €**. Une forte hausse des taux fait baisser la valeur de l’obligation à taux fixe et rend le droit au remboursement plus précieux.
-- **Calendrier.** Au strike de 100 € et à 100 pb, la seconde date augmente le prix de **0,06 €**. L’investisseur dispose d’une occasion supplémentaire de demander le remboursement.
+Le cas de référence est celui d’une action par obligation, d’une volatilité de 20 % et de deux dates. Un seul paramètre varie à la fois.
 
-#### Probabilités d’exercice au strike de 100 €
-
-| Calendrier autorisé | Volatilité | Exercice à 3 ans | Exercice à 4 ans | Aucun exercice |
-| --- | ---: | ---: | ---: | ---: |
-| 3 ans seulement | 50 pb | 17,97 % | — | 82,03 % |
-| 3 ans seulement | 100 pb | 33,85 % | — | 66,15 % |
-| 3 ans seulement | 150 pb | 40,13 % | — | 59,87 % |
-| 3 et 4 ans | 50 pb | 13,93 % | 9,81 % | 76,26 % |
-| 3 et 4 ans | 100 pb | 27,99 % | 12,01 % | 60,00 % |
-| 3 et 4 ans | 150 pb | 33,85 % | 12,22 % | 53,92 % |
-
-Avec deux dates, à 100 pb, **40,00 %** des trajectoires mènent à un remboursement anticipé, dont **12,01 %** à 4 ans sur l’ensemble des trajectoires initiales.
-
-#### Coupon annuel de la classique pour égaler la puttable à 4 %
-
-| Calendrier autorisé | Volatilité | Strike 95 € | Strike 100 € | Strike 105 € |
-| --- | ---: | ---: | ---: | ---: |
-| 3 ans seulement | 50 pb | 4,00 % | 4,03 % | 4,66 % |
-| 3 ans seulement | 100 pb | 4,01 % | 4,14 % | 4,72 % |
-| 3 ans seulement | 150 pb | 4,04 % | 4,26 % | 4,83 % |
-| 3 et 4 ans | 50 pb | 4,00 % | 4,03 % | 4,83 % |
-| 3 et 4 ans | 100 pb | 4,01 % | 4,15 % | 4,90 % |
-| 3 et 4 ans | 150 pb | 4,04 % | 4,28 % | 4,99 % |
-
-Au strike de 100 € et à 100 pb, la classique doit verser **4,14 %** pour égaler la puttable avec une date et **4,15 %** avec deux dates. Ce supplément de coupon rémunère l’abandon du droit au remboursement anticipé.
-
-### 3. Convertible
-
-#### Prix et sensibilités
-
-Avec **une action par obligation** et **20 %** de volatilité de l’action, la convertible vaut **121,33 €** avec une seule date à 3 ans et **125,12 €** avec deux dates, soit une prime de **20,91 €** dans le second cas.
-
-- **Ratio de conversion.** À 20 % de volatilité et avec deux dates, passer de 0,8 à 1,2 action par obligation augmente le prix de **113,44 € à 140,33 €**. Pour un même cours de l’action, le portefeuille reçu lors de la conversion vaut davantage.
-- **Volatilité de l’action.** Avec une action par obligation et deux dates, passer de 15 % à 30 % augmente le prix de **121,60 € à 132,23 €**. Le porteur peut profiter d’un cours élevé en convertissant et conserve la protection de l’obligation si le cours baisse.
-- **Calendrier.** Avec une action par obligation et 20 % de volatilité, ajouter une date à 4 ans à celle de 3 ans augmente le prix de **3,79 €**. Le porteur gagne la possibilité d’attendre avant de décider.
+- **Ratio de conversion.** Passer de 0,8 à 1,2 action par obligation fait monter le prix de **113,44 € à 140,33 €**. Recevoir plus d’actions donne plus de valeur au droit de conversion.
+- **Volatilité de l’action.** Passer de 15 % à 30 % fait monter le prix de **121,60 € à 132,23 €**. L’investisseur peut profiter des fortes hausses de l’action en convertissant et conserver l’obligation si l’action baisse.
+- **Calendrier de conversion.** Ajouter une date à 4 ans fait passer le prix de **121,33 € à 125,12 €**. La possibilité d’attendre ajoute **3,79 €**.
 
 #### Probabilités de conversion
 
-| Calendrier autorisé | Date de conversion mesurée | Volatilité de l’action | 0,8 action | 1 action | 1,2 action |
-| --- | --- | ---: | ---: | ---: | ---: |
-| 3 ans seulement | 3 ans | 15 % | 24,26 % | 55,38 % | 78,86 % |
-| 3 ans seulement | 3 ans | 20 % | 25,40 % | 50,19 % | 69,30 % |
-| 3 ans seulement | 3 ans | 30 % | 30,77 % | 43,28 % | 56,51 % |
-| 3 et 4 ans | 4 ans | 15 % | 29,41 % | 57,15 % | 81,64 % |
-| 3 et 4 ans | 4 ans | 20 % | 29,19 % | 51,18 % | 72,79 % |
-| 3 et 4 ans | 4 ans | 30 % | 32,28 % | 43,20 % | 60,32 % |
+Avec une action par obligation et 20 % de volatilité.
 
-Avec deux dates autorisées, la conversion à 3 ans a un poids de **0 %** dans les scénarios testés. Attendre permet de toucher le coupon suivant et de conserver le droit de convertir, tandis que l’action ne verse aucun dividende. À 20 % de volatilité et avec une action par obligation, **50,19 %** des trajectoires convertissent à 3 ans si c’est l’unique date autorisée, et **51,18 %** convertissent à 4 ans si les deux dates sont autorisées. Le complément à 100 % correspond aux trajectoires sans conversion.
+| Calendrier autorisé | Conversion à 3 ans | Conversion à 4 ans |
+| --- | ---: | ---: |
+| 3 ans seulement | 50,19 % | — |
+| 3 et 4 ans | 0 % | 51,18 % |
 
-#### Coupon annuel de la classique pour égaler la convertible à 4 %
+Avec deux dates, le modèle choisit d’attendre à 3 ans. Le porteur peut ainsi toucher le coupon suivant tout en gardant son droit de convertir. L’action ne verse aucun dividende pendant cette attente.
 
-| Calendrier autorisé | Volatilité de l’action | 0,8 action | 1 action | 1,2 action |
-| --- | ---: | ---: | ---: | ---: |
-| 3 ans seulement | 15 % | 4,86 % | 7,05 % | 10,44 % |
-| 3 ans seulement | 20 % | 5,42 % | 7,74 % | 10,99 % |
-| 3 ans seulement | 30 % | 6,62 % | 9,14 % | 12,28 % |
-| 3 et 4 ans | 15 % | 5,33 % | 7,80 % | 11,28 % |
-| 3 et 4 ans | 20 % | 6,02 % | 8,57 % | 11,90 % |
-| 3 et 4 ans | 30 % | 7,42 % | 10,13 % | 13,36 % |
+#### Coupon équivalent de la classique
 
-Avec une action par obligation et 20 % de volatilité, la classique doit verser **7,74 %** pour égaler la convertible avec une date et **8,57 %** avec deux dates. Ce dernier taux représente **4,57 points de pourcentage de plus** que le coupon de référence.
+Pour égaler la **convertible** à 4 %, la classique devrait verser **7,74 %** avec conversion autorisée seulement à 3 ans, ou **8,57 %** avec deux dates. Dans ce dernier cas, le droit de conversion représente l’équivalent de **4,57 points de pourcentage de coupon annuel** sur la classique.
 
 ## Reproduire les résultats
 

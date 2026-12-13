@@ -15,7 +15,7 @@ Deux calendriers sont testés pour chaque clause.
 
 ## Méthodes de valorisation
 
-La même [courbe de taux zéro-coupon de la Bundesbank du 30 novembre 2026](donnees/courbe_bundesbank_2026-11-30.csv) sert de point de départ aux deux méthodes. Elle permet de calculer la valeur aujourd’hui d’un montant payable à une date future. La classique est évaluée en additionnant les valeurs actualisées de ses coupons et du nominal. Pour les trois clauses, le calcul sur l’arbre part de l’échéance et remonte jusqu’à l’émission en **240 pas**.
+Les deux méthodes partent de la même [courbe de référence datée du 30 novembre 2026](donnees/courbe_bundesbank_2026-11-30.csv), fournie dans le dépôt. Elle permet de calculer la valeur aujourd’hui d’un montant payable à une date future. La classique est évaluée en additionnant les valeurs actualisées de ses coupons et du nominal. Pour les trois clauses, le calcul sur l’arbre part de l’échéance et remonte jusqu’à l’émission en **240 pas**.
 
 ### Callable et puttable · Arbre de taux Ho–Lee
 
@@ -32,6 +32,8 @@ Le modèle de Cox–Ross–Rubinstein (CRR) représente les hausses et baisses p
 
 À une date de conversion, l’investisseur compare la valeur du titre s’il le conserve, hors coupon du jour, à la valeur des actions qu’il recevrait. Cette dernière vaut **q × S**, où **q** est le nombre d’actions reçues par obligation et **S** est le cours de l’action à cette date. On retient la valeur la plus élevée. On teste **0,8, 1 et 1,2 action par obligation** et des volatilités annualisées de **15 %, 20 % et 30 %**.
 
+Les équations et les graphiques détaillés figurent dans les notebooks. [Callable et puttable](notebooks/01_callable_puttable.ipynb) · [Convertible](notebooks/02_convertible.ipynb)
+
 ## Résultats
 
 La classique vaut **104,21 €** à l’émission pour 100 € de nominal. La **prime** ou la **décote** est l’écart de prix avec cette référence. Les probabilités sont des poids **risque-neutres** utilisés pour la valorisation et rapportés à l’ensemble des trajectoires initiales. Le **coupon équivalent** est le taux annuel que la classique devrait verser pour égaler le prix du titre avec option, qui conserve son coupon de 4 %.
@@ -41,6 +43,8 @@ La classique vaut **104,21 €** à l’émission pour 100 € de nominal. La **
 #### Prix à l’émission
 
 Avec un **strike de 100 €**, une **volatilité du taux court de 100 pb** et deux dates autorisées, la **callable vaut 101,99 €** (décote de **2,22 €**) et la **puttable vaut 104,90 €** (prime de **0,69 €**). Avec exercice autorisé seulement à 3 ans, elles valent respectivement **102,03 €** et **104,84 €**.
+
+La **décote de la callable** vient du fait que l’émetteur peut rembourser à 100 € lorsque les taux baissent et que les coupons restants rendent l’obligation plus chère à conserver pour lui. L’investisseur perd alors ces coupons futurs. La **prime de la puttable** correspond à la valeur de la protection du porteur. Si les taux montent et que la valeur du titre passe sous 100 €, il peut demander à être remboursé à ce prix.
 
 #### Sensibilité aux paramètres
 
@@ -52,14 +56,12 @@ Comme dans le notebook, on fait varier un paramètre à la fois autour du cas à
 
 #### Probabilités d’exercice
 
-Au strike de 100 € et à 100 pb de volatilité.
+Au strike de 100 € et à 100 pb de volatilité, l’exercice se concentre à 3 ans dans le calendrier à deux dates, surtout pour la callable. Les poids à 4 ans comptent uniquement les exercices sur les titres encore en circulation et sont rapportés à l’ensemble des trajectoires initiales.
 
 | Calendrier autorisé | Callable à 3 ans | Callable à 4 ans | Puttable à 3 ans | Puttable à 4 ans |
 | --- | ---: | ---: | ---: | ---: |
-| 3 ans seulement | 66,15 % | — | 33,85 % | — |
+| 3 ans seulement | 66,15 % | Exercice non autorisé | 33,85 % | Exercice non autorisé |
 | 3 et 4 ans | 59,87 % | 10,18 % | 27,99 % | 12,01 % |
-
-Avec deux dates, le remboursement anticipé se produit surtout à 3 ans, particulièrement pour la callable. Le poids à 4 ans porte sur les titres encore en circulation à cette date, tout en étant exprimé en pourcentage des trajectoires de départ.
 
 #### Coupons équivalents de la classique
 
@@ -77,30 +79,30 @@ Le cas de référence est celui d’une action par obligation, d’une volatilit
 
 - **Ratio de conversion.** Passer de 0,8 à 1,2 action par obligation fait monter le prix de **113,44 € à 140,33 €**. Recevoir plus d’actions donne plus de valeur au droit de conversion.
 - **Volatilité de l’action.** Passer de 15 % à 30 % fait monter le prix de **121,60 € à 132,23 €**. L’investisseur peut profiter des fortes hausses de l’action en convertissant et conserver l’obligation si l’action baisse.
-- **Calendrier de conversion.** Ajouter une date à 4 ans fait passer le prix de **121,33 € à 125,12 €**. La possibilité d’attendre ajoute **3,79 €**.
+- **Calendrier de conversion.** Avec une seule date, le porteur doit décider à 3 ans s’il échange son obligation contre des actions. Ajouter une date à 4 ans lui permet de différer cette décision d’un an, de toucher le coupon de la quatrième année et de décider en fonction du cours de l’action à cette date. Cette flexibilité vaut **3,79 € à l’émission** dans le cas central, où le prix passe de **121,33 € à 125,12 €**.
 
 #### Probabilités de conversion
 
-Avec une action par obligation et 20 % de volatilité.
+Avec une action par obligation et 20 % de volatilité, le modèle attribue **0 %** de conversions à 3 ans dans le calendrier à deux dates. Le calendrier permet de convertir à cette date. Dans le modèle, conserver le titre jusqu’à l’occasion suivante est plus avantageux, notamment parce que l’action ne verse pas de dividende.
 
 | Calendrier autorisé | Conversion à 3 ans | Conversion à 4 ans |
 | --- | ---: | ---: |
-| 3 ans seulement | 50,19 % | — |
+| 3 ans seulement | 50,19 % | Conversion non autorisée |
 | 3 et 4 ans | 0 % | 51,18 % |
-
-Avec deux dates, le modèle choisit d’attendre à 3 ans. Le porteur peut ainsi toucher le coupon suivant tout en gardant son droit de convertir. L’action ne verse aucun dividende pendant cette attente.
 
 #### Coupon équivalent de la classique
 
 Pour égaler la **convertible** à 4 %, la classique devrait verser **7,74 %** avec conversion autorisée seulement à 3 ans, ou **8,57 %** avec deux dates. Dans ce dernier cas, le droit de conversion représente l’équivalent de **4,57 points de pourcentage de coupon annuel** sur la classique.
 
-## Reproduire les résultats
+## Limites du projet
 
-Les notebooks [Callable et puttable](notebooks/01_callable_puttable.ipynb) et [Convertible](notebooks/02_convertible.ipynb) utilisent les fonctions Python du dossier [fonctions](fonctions/) et la courbe fournie dans le dépôt. Leurs graphiques suivent la valeur moyenne du portefeuille, qui comprend le titre encore détenu, les coupons et remboursements réinvestis au taux sans risque et, après conversion, les actions reçues.
+- **Titres fictifs.** Les prix et les coupons équivalents isolent l’effet de la clause dans le modèle. Le calcul suppose que l’émetteur honore ses paiements et ignore les écarts de crédit, la liquidité et les coûts de transaction.
+- **Une seule courbe de départ.** Les résultats dépendent de la courbe au 30 novembre 2026. Les volatilités sont des hypothèses de sensibilité. L’étude ne mesure pas la stabilité des résultats à d’autres dates de valorisation.
+- **Dynamique simplifiée.** Ho–Lee fait évoluer un seul facteur, le taux court. Pour la convertible, le cours de l’action évolue dans l’arbre CRR avec des taux déterministes et une action sans dividende. Les décisions sont limitées aux dates prévues dans les deux calendriers.
+- **Probabilités de modèle.** Les poids d’exercice et de conversion proviennent des arbres risque-neutres. Ils servent à la valorisation et ne prédisent pas combien d’obligations seront remboursées ou converties en pratique.
 
-Depuis la racine du dépôt, avec Python installé, lancer les commandes suivantes puis ouvrir le notebook voulu dans Jupyter.
+## Sources des taux · Deutsche Bundesbank
 
-```bash
-python -m pip install -r requirements.txt
-python -m notebook
-```
+- **Courbe zéro-coupon.** Le code cible les séries quotidiennes de la courbe des titres fédéraux allemands estimée par la méthode de Svensson. Les échéances de 1 à 5 ans correspondent aux codes de maturité `R01XX` à `R05XX` dans le flux `BBSIS`. [Catalogue officiel des séries](https://www.bundesbank.de/en/statistics/money-and-capital-markets/interest-rates-and-yields/daily-term-structure-on-listed-federal-securities-651570)
+- **API SDMX.** La fonction `lire_taux_bundesbank` interroge le service REST au format SDMX-CSV, sur une date donnée. [Documentation officielle de l’API](https://statistiken.bundesbank.de/statistiken-en/help-991452?article=bundesbank-sdmx-web-service-api-991448) · [Code de téléchargement et de construction de la courbe](fonctions/courbe.py)
+- **Données utilisées pour les résultats présentés.** Les notebooks chargent le fichier versionné par défaut. [Instantané de référence du 30 novembre 2026](donnees/courbe_bundesbank_2026-11-30.csv)

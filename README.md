@@ -112,3 +112,14 @@ Pour égaler la **convertible** à 4 %, la classique devrait verser **7,74 %** a
 ## Sources des taux · Deutsche Bundesbank
 
 - **Courbe zéro-coupon.** Le code cible les séries quotidiennes de la courbe des titres fédéraux allemands. Les échéances de 1 à 5 ans correspondent aux codes de maturité `R01XX` à `R05XX` dans le flux `BBSIS`. [Catalogue officiel des séries](https://www.bundesbank.de/en/statistics/money-and-capital-markets/interest-rates-and-yields/daily-term-structure-on-listed-federal-securities-651570)
+
+## Reproductibilité
+
+Depuis la racine du dépôt cloné, avec Python 3.12 (version testée), lancer les commandes suivantes.
+
+```bash
+python -m pip install -r requirements.txt
+python -m notebook
+```
+
+Dans Jupyter, ouvrir l’un des [notebooks](notebooks/) et exécuter toutes ses cellules. Les calculs utilisent par défaut le CSV fourni dans le dépôt et s’exécutent hors ligne une fois les dépendances installées.
